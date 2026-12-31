@@ -13,3 +13,5 @@ edition = "2021"
 default = ["simd"]
 simd = []
 enable_recsqrt_sp = []
+# panic if the operands of the `*_checked` functions for scalars are not ordered
+check_order = []

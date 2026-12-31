@@ -114,12 +114,15 @@ impl CheckOrder<Doubled<f64>> for f64 {
 impl CheckOrder for f64 {
     #[inline]
     fn check_order(self, other: Self) {
-        debug_assert!(
-            self.check()
-                || other.check()
-                || fabsk(self) >= fabsk(other)
-                || ((fabsk(self + other) <= fabsk(self)) && (fabsk(self + other) <= fabsk(other)))
-        );
+        if cfg!(feature = "check_order") {
+            assert!(
+                self.check()
+                    || other.check()
+                    || fabsk(self) >= fabsk(other)
+                    || ((fabsk(self + other) <= fabsk(self))
+                        && (fabsk(self + other) <= fabsk(other)))
+            );
+        }
     }
 }
 
