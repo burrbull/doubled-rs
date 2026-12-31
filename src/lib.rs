@@ -54,6 +54,10 @@ pub trait Check {
     fn check(self) -> bool;
 }
 
+/// Check of the scalar types that `|self| >= |other|`, enabled by the feature `check_order`
+///
+/// It is not a debug assertion, because the functions of `sleef` also compute with
+/// unordered numbers when they discard the result, e.g. for the logarithm of `-1`
 pub trait CheckOrder<T = Self> {
     fn check_order(self, other: T);
 }

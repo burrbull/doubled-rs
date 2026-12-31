@@ -126,7 +126,9 @@ impl CheckOrder<Doubled<f32>> for f32 {
 impl CheckOrder for f32 {
     #[inline]
     fn check_order(self, other: Self) {
-        debug_assert!(self.check() || other.check() || fabsfk(self) >= fabsfk(other));
+        if cfg!(feature = "check_order") {
+            assert!(self.check() || other.check() || fabsfk(self) >= fabsfk(other));
+        }
     }
 }
 
